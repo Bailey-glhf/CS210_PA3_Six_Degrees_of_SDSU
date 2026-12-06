@@ -19,6 +19,12 @@ private:
 public:
     // TODO 1: make the adjacency array. Every vertex starts with no neighbors.
     Graph(int capacity) : adj_(nullptr), capacity_(capacity), numVertices_(0), numEdges_(0) {
+        if (capacity_ > 0) {
+            adj_ = new Node<int>*[capacity_];               // declares adj_ a new array of capacity pointers
+            for (int i = 0; i < capacity_; i++) {           // loops through each slot in array
+                adj_[i] = nullptr;                          // sets each pointer to nullptr
+            }
+        }
     }
 
     // TODO 2: free every node, every int it holds, and the adjacency array.
