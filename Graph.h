@@ -53,7 +53,19 @@ public:
 
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
-        return false;
+        if ( a < 0 || b < 0 || a >= numVertices_ || b >= numVertices_ ) {   // bounds check
+            return false;                                                   // returns false if out of bounds
+        }
+
+        Node<int>* temp = adj_[a];                          // assigns temp to a's chain
+        while (temp != nullptr) {
+            Node<int>* next = temp->next;                   // assigns next to temp's next node
+            if (temp->data != nullptr && *temp->data == b) {// checks if data ptr not null and compares against b int
+                return true;                                // edge is found
+            }
+            temp = next;                                    // sets temp to next to continue checking chain
+        }
+        return false;                                       // returns false if no edge found
     }
 
     // TODO 4: add an undirected edge between a and b.
