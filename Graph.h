@@ -29,6 +29,17 @@ public:
 
     // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
+        for (int i = 0; i < capacity_; i++) {               // for loop iterates through entire adj_ array
+            Node<int>* temp = adj_[i];                      // assigns temp node that will iterate through slot's chain
+            while (temp != nullptr) {                       // while temp chain is not empty
+                Node<int>* next = temp->next;               // store next
+                delete temp->data;                          // delete tempt's data
+                delete temp;                                // delete tempt node
+                temp = next;                                // move to next in chain until chain is empty
+            }
+        }
+        delete[] adj_;                                      // deletes adj_ array now that array is empty
+        adj_ = nullptr;                                     // points adj_ to nullptr to avoid dangling pointers
     }
 
     // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
