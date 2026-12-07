@@ -75,24 +75,38 @@ public:
     //     count the edge once, and return true.
     bool addEdge(int a, int b) {
         if ( a < 0 || b < 0 || a >= numVertices_ || b >= numVertices_ || a == b || hasEdge(a, b) == true) {
-            return false;
+            return false;                                   // checks bounds, returns false if out of bounds
         }
 
-        Node<int>* temp1 = new Node<int>(new int(b));
-        temp1->next = adj_[a];
-        adj_[a] = temp1;
+        Node<int>* temp1 = new Node<int>(new int(b));       // creates new temp1 node = int b
+        temp1->next = adj_[a];                              // points temp1 to a's chain
+        adj_[a] = temp1;                                    // sets a's chain = temp1
 
-        Node<int>* temp2 = new Node<int>(new int(a));
-        temp2->next = adj_[b];
-        adj_[b] = temp2;
+        Node<int>* temp2 = new Node<int>(new int(a));       // creates new temp2 node = int a
+        temp2->next = adj_[b];                              // points temp2 to b's chain
+        adj_[b] = temp2;                                    // sets b's chain = temp2
 
-        numEdges_++;
+        numEdges_++;                            // increase edge count by 1
         return true;
     }
 
     // TODO 5: how many neighbors does v have?
     int degree(int v) const {
-        return 0;
+        if (v < 0 || v >= numVertices_) {                   // checks bounds, returns -1 if out of bounds
+            return -1;
+        }
+
+        int degree = 0;                                     // starts degree count as 0
+        Node<int>* temp = adj_[v];                          // sets temp = adj_[v] to iterate through chain
+
+        while (temp != nullptr) {                           // loop continues until chain end (nullptr) reached
+            Node<int>* next = temp->next;                   // next stored
+            if (temp->data != nullptr) {                    // if not the end of chain
+                degree++;                                   // increase degree count
+                temp = next;                                // move to check next value
+            }
+        }
+        return degree;                      // return total degree count
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.
