@@ -101,10 +101,10 @@ public:
 
         while (temp != nullptr) {                           // loop continues until chain end (nullptr) reached
             Node<int>* next = temp->next;                   // next stored
-            if (temp->data != nullptr) {                    // if not the end of chain
+            if (temp->data != nullptr) {                    // checks for valid int data
                 degree++;                                   // increase degree count
-                temp = next;                                // move to check next value
             }
+            temp = next;                                    // move to check next value
         }
         return degree;                      // return total degree count
     }
