@@ -64,6 +64,14 @@ Network::Network() : people_(nullptr), graph_(MAX_PEOPLE) {
 // TODO 7: free every Person and the people_ array.
 // (graph_ and index_ clean up after themselves.)
 Network::~Network() {
+    if (people_ != nullptr) {
+        for (int i = 0; i < MAX_PEOPLE; i++) {                  // for loop iterates through entire people_ array
+            delete people_[i];                                  // deletes value stored in slot
+            people_[i] = nullptr;                               // points slot to nullptr
+        }
+        delete[] people_;                                       // deletes array
+        people_ = nullptr;                                      // avoids dangling pointers
+    }
 }
 
 // TODO 8: open the network file and build the network.
