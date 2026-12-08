@@ -91,7 +91,60 @@ Network::~Network() {
 //       Error: unknown line: <line>
 //   - Return false right after printing any error. Return true at the end.
 bool Network::load(const std::string& fileName) {
-    return false;
+    std::ifstream in(fileName);                                                     // loads file as in
+    if (!in.is_open()) {                                                            // if in cannot open print error
+        std::cout << "Error: could not open file " << fileName << std::endl;        // and return false
+        return false;
+    }
+
+    std::string line;                                                               // string variable to store non blank lines of txt
+    while (nextLine(in,line)) {                                               // while loop will iterate as long as there are nonempty lines of text left
+
+        std::string first, rest;                                                    // declares string variables to pass into splitFirst
+        splitFirst(line, first, rest);                                        // calls splitFirst to seperate line
+
+        if ( first == "PERSON") {
+            std::string name, bio;
+
+            splitFirst(rest, name, bio);                        // splits remainder of line to isolate name
+            if (indexOf(name) != -1) {                                            // indexOf returns -1 for new names, if not a new name display error
+                std::cout << "Error: " << name << " is listed twice." << std::endl;
+                return false;                                                     // ends funct for bad files
+            }
+
+            int v = graph_.addVertex();                                           // creates new vertext for new person
+            if (v < 0) {                                                          // addVertext returns -1 if at capacity
+                return false;                                                     // ends function if at capacity
+            }
+            people_[v] = new Person(name, bio);                                   // creates Person object
+            index_[name] = v;                                                     // assigns vertex number to the name
+        } else if ( first == "FRIENDS") {
+            std::string name1, name2;
+            splitFirst(rest, name1, name2);
+
+            int vertex1 = indexOf(name1);
+            int vertex2 = indexOf(name2);
+
+            if (vertex1 == -1) {                                                               // checks if friend is in network
+                std::cout << "Error: " << name1 << " is not in the network." << std::endl;     // displays error
+                return false;
+            }
+            if (vertex2 == -1) {                                                               // checks if friend is in network
+                std::cout << "Error: " << name2 << " is not in the network." << std::endl;     // displays error
+                return false;
+            }
+            if ( !graph_.addEdge(vertex1, vertex2) ) {                                          // addEdge returns false if out of bounds or invalid
+                std::cout << "Error: bad friendship " << name1 << " " << name2 << "." << std::endl; // displays error
+                return false;
+            }
+        }else {
+            std::cout << "Error: unknown line: " << line << std::endl;                              // if first word isn't PERSON or FRIENDS line fails
+            return false;
+        }
+    } // end of while loop
+
+    return true;    // returns true if entire file loads with no errors
+
 }
 
 // ===================== SEARCHING =====================
