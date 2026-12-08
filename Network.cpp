@@ -156,7 +156,40 @@ bool Network::load(const std::string& fileName) {
 //   - Use Queue<int>. enqueue(new int(v)). Every pointer you dequeue, you delete.
 //   - Visit neighbors in the order neighbors() gives them.
 void Network::bfs(int start, int* parent, int* dist) const {
-    
+    int totalVertices = graph_.numVertices();                   // stores number of vertices
+
+    for ( int i = 0; i < totalVertices; i++ ) {                 // sets all vertices to -1 for each array slot
+        parent[i] = -1;                                         // -1 for start and for anyone unreached
+        dist[i] = -1;
+    }
+
+    if ( start < 0 || start >= totalVertices ) {                // checks for valid starting vertice
+        return;
+    }
+
+    Queue<int> bfsQueue;                                        // creates queue of ints for search
+    dist[start] = 0;                                            // starting vertice is reached so start == 0
+    bfsQueue.enqueue(new int(start));
+    Node<int>* current = graph_.neighbors(start);
+
+    while ( !bfsQueue.isEmpty() ) {
+        int* first = bfsQueue.dequeue();                        // takes the pointer from queue and dequeues it
+        int v = *first;                                         // stores the int value
+        delete first;                                           // deletes variable to prevent leak
+
+        Node<int>* current = graph_.neighbors(v);               // get's start of linked list for v's neighbors
+        while ( current != nullptr ) {                          // loops while there are valid neighbors to explore/searches entire chains
+            if ( current->data != nullptr ) {
+                int neighborVertex = *(current->data);          // stores a neighbor of current
+                if ( dist[neighborVertex] == -1 ) {             // if the neighbor has NOT been visited yet
+                    dist[neighborVertex] = dist[v] + 1;         // distance adds another edge out in the path
+                    parent[neighborVertex] = v;                 // records our path, who (which vertex) we came from
+                    bfsQueue.enqueue(new int(neighborVertex));  // neighbor vertex added to queue
+                }
+            }
+            current = current->next;                            // continues to check the next path options
+        }
+    }
 }
 
 // TODO 10: print how a and b are connected.
