@@ -53,6 +53,12 @@ int Network::indexOf(const std::string& name) const {
 // TODO 6: make people_ an array of MAX_PEOPLE pointers, all nullptr.
 // graph_ needs room for MAX_PEOPLE vertices.
 Network::Network() : people_(nullptr), graph_(MAX_PEOPLE) {
+    if (MAX_PEOPLE > 0) {
+        people_ = new Person*[MAX_PEOPLE];                  // declares people_ a new array of Person pointers
+        for (int i = 0; i < MAX_PEOPLE; i++) {              // loops through each slot in array
+            people_[i] = nullptr;                           // sets each pointer to nullptr
+        }
+    }
 }
 
 // TODO 7: free every Person and the people_ array.
