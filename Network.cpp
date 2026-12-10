@@ -204,6 +204,52 @@ void Network::bfs(int start, int* parent, int* dist) const {
 //       Path: <a> -> <name> -> ... -> <b>
 //   Hint: parent[] walks the path BACKWARD, from b to a.
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
+    int vertexA = indexOf(a);       // finds vertex # of A
+    int vertexB = indexOf(b);       // finds vertex # of b
+    if (vertexA == -1) {            // -1 = not visited so vertex not in network
+        std::cout << "Error: " << a << " is not in the network." << std::endl;
+        return;
+    }
+    if (vertexB == -1) {            // -1 = not visited so vertex not in network
+        std::cout << "Error: " << b << " is not in the network." << std::endl;
+        return;
+    }
+    if ( vertexA == vertexB ) {     // no vertex #s repeat, if equal they are the same person
+        std::cout << "This is the same person." << std::endl;
+        return;
+    }
+
+    int count = graph_.numVertices();       // total people in the network
+    int* parent = new int[count];           // parent node came from to reach vertex
+    int* dist = new int[count];             // shortest path found
+    bfs(vertexA, parent, dist);             // fills each array starting at vertexA
+
+    if ( dist[vertexB] == -1) {             // vertexB never reached vertexA
+        std::cout << vertexA << " and " << vertexB << " are not connected." << std::endl;
+    }else {
+        std::cout<< "Degrees of seperation: " << dist[vertexB] << std::endl;
+
+        int steps = dist[vertexB]+1;            // will count the people on each step of path
+        int* path = new int[steps];             // array to hold the path from A to B in order
+        int current = vertexB;                  // will old vertexB in order to work backwards for path
+
+        for ( int i = steps; i >= 0; i--) {
+            path[i] = current;                  // puts current person first
+            current = parent[current];          // works backwards moving to current's parent
+        }
+
+        std::cout << "Path: ";
+        for ( int i = 0; i < steps; i++) {
+            if (i>0) {                              // if it is not last name in path
+                std::cout << " -> ";                // print -> next arrow
+            }
+            std::cout << people_[path[i]]->getName();   // print name of person
+        }
+        std::cout << std::endl;
+        delete [] path;                             // deletes path when finished
+    }
+    delete [] parent;                               // deletes both arrays when finished
+    delete [] dist;
 }
 
 // TODO 11: suggest new friends for name: friends of friends who are not
