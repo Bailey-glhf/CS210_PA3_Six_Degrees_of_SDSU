@@ -264,6 +264,43 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 //     If there are none, print:
 //         (none)
 void Network::suggestFriends(const std::string& name) const {
+    int vertex = indexOf(name);                                 // finds vertex
+    if ( vertex == -1) {                                        // -1 = not visited so vertex not in network
+        std::cout<< "Error: " << name << " is not in the network." << std::endl;
+        return;
+    }
+
+    int count = graph_.numVertices();       // total people in the network
+    int* mutuals = new int[count];          // new array to store mutual connections/friends
+    for (int i = 0; i < count; i++) {       // iterates through entire array
+        mutuals[i] = 0;                     // sets each to a starting 0 value
+    }
+
+    for (Node<int>* friends = graph_.neighbors(vertex); friends != nullptr; friends = friends->next) {          // for each friend/ neighbor of the vertex
+        int friendsVertex = *(friends->data);                                                                   // gets the vertex number
+        for (Node<int>* mutualFriend = graph_.neighbors(friendsVertex); friendsVertex != nullptr; friendsVertex = friendsVertex->next) { // finds all the friends of friends
+            int m = *mutualFriend->data;                                                                        // gets vertex number
+            if (m != vertex && !graph_.hasEdge(m, vertex)) {                                                // skips the connection if it is the original person/vertex
+                mutuals[m]++;                                                                                   // and skips if that mutual is already friends with original person/vertex
+            }
+        }
+    } // end of outer for
+
+    //format output
+    std::cout<< "Friend suggestions for " << name << ":" << std::endl;
+    bool found = false;         // track if any suggestions made or not
+
+    for (int j = 0; j < count; j++) {
+        if (mutuals[j] > 0) {
+            std::cout<<" " << people_[j]->getName() << " (" << mutuals[j] << " mutual)" <<std::endl;
+            found = true;
+        }
+    }
+
+    if ( found == false ) {
+        std::cout<< " (none)" << std::endl;
+    }
+    delete [] mutuals;                                     // deletes arrau when finished
 }
 
 // ===================== GROUPS =====================
