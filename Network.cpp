@@ -328,6 +328,45 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
 //       Group <g> (<size>): <name>, <name>, ...
 //     with names in vertex order.
 void Network::friendGroups() const {
+    int total = graph_.numVertices();                   // total # of people in the network
+    int* group = new int[total];
+
+    for ( int i = 0; i < total; i++) {                  // sets each group slot to 0
+        group[i] = 0;
+    }
+
+    int numOfgroups = 0;                                      // will track # of groups found
+    for (int v = 0; v < total; v++) {
+        if (group[v] == 0) {                                  // 0 = unvisited yet
+            numOfgroups++;                                    // increase number of groups
+            markGroup(v, group, numOfgroups);      // dfs reaches everyone in that group connected to v
+        }
+    }
+
+    //format output
+    std::cout << "Friend groups: " << numOfgroups << std::endl;
+    for (int k = 1; k <= numOfgroups; k++) {        // iterates through all groups starting at 1
+        int size = 0;                               // counts total in that friend group
+        for (int v = 0; v < total; v++) {
+            if (group[v] == k) {
+                size++;
+            }
+        }
+
+        std::cout << "Group: " << k << " (" << size << "): ";
+        bool first = true;
+        for (int m = 0; m < total; m++) {
+            if (group[m] == k) {
+                if (!first) {
+                    std::cout<<", ";
+                }
+                std::cout<< people_[group[m]]->getName();
+                first = false;
+            }
+        }
+        std::cout<<std::endl;
+    }
+    delete [] group;                // delete array when finished
 }
 
 // ===================== STATS =====================
