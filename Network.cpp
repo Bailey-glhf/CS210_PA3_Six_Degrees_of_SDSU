@@ -309,6 +309,14 @@ void Network::suggestFriends(const std::string& name) const {
 //   - Must be recursive.
 //   - group[w] is 0 if w has not been given a group yet.
 void Network::markGroup(int v, int* group, int groupNumber) const {
+    group[v] = groupNumber;
+
+    for (Node<int>* friends = graph_.neighbors(v); friends != nullptr; friends = friends->next) {           // iterates through each friend of v
+        int w = *(friends->data);                                                           // gets friends vertex number
+        if ( group[w] == 0 ) {                                                              // if 0 means w has not been given a group yet
+            markGroup(w, group, groupNumber);                                             // recurive, goes all the way down w then back up
+        }
+    }
 }
 
 // TODO 13: print every friend group.
