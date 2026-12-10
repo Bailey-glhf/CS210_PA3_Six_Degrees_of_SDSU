@@ -170,7 +170,6 @@ void Network::bfs(int start, int* parent, int* dist) const {
     Queue<int> bfsQueue;                                        // creates queue of ints for search
     dist[start] = 0;                                            // starting vertice is reached so start == 0
     bfsQueue.enqueue(new int(start));
-    Node<int>* current = graph_.neighbors(start);
 
     while ( !bfsQueue.isEmpty() ) {
         int* first = bfsQueue.dequeue();                        // takes the pointer from queue and dequeues it
@@ -215,7 +214,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
         return;
     }
     if ( vertexA == vertexB ) {     // no vertex #s repeat, if equal they are the same person
-        std::cout << "This is the same person." << std::endl;
+        std::cout << "That is the same person." << std::endl;
         return;
     }
 
@@ -225,22 +224,22 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
     bfs(vertexA, parent, dist);             // fills each array starting at vertexA
 
     if ( dist[vertexB] == -1) {             // vertexB never reached vertexA
-        std::cout << vertexA << " and " << vertexB << " are not connected." << std::endl;
+        std::cout << a << " and " << b << " are not connected." << std::endl;
     }else {
-        std::cout<< "Degrees of seperation: " << dist[vertexB] << std::endl;
+        std::cout<< "Degrees of separation: " << dist[vertexB] << std::endl;
 
         int steps = dist[vertexB]+1;            // will count the people on each step of path
         int* path = new int[steps];             // array to hold the path from A to B in order
         int current = vertexB;                  // will old vertexB in order to work backwards for path
 
-        for ( int i = steps; i >= 0; i--) {
+        for ( int i = steps-1; i >= 0; i--) {
             path[i] = current;                  // puts current person first
             current = parent[current];          // works backwards moving to current's parent
         }
 
         std::cout << "Path: ";
         for ( int i = 0; i < steps; i++) {
-            if (i>0) {                              // if it is not last name in path
+            if (i>0) {                              // if it is first name in path to skip arrow before first name
                 std::cout << " -> ";                // print -> next arrow
             }
             std::cout << people_[path[i]]->getName();   // print name of person
@@ -278,7 +277,7 @@ void Network::suggestFriends(const std::string& name) const {
 
     for (Node<int>* friends = graph_.neighbors(vertex); friends != nullptr; friends = friends->next) {          // for each friend/ neighbor of the vertex
         int friendsVertex = *(friends->data);                                                                   // gets the vertex number
-        for (Node<int>* mutualFriend = graph_.neighbors(friendsVertex); friendsVertex != nullptr; friendsVertex = friendsVertex->next) { // finds all the friends of friends
+        for (Node<int>* mutualFriend = graph_.neighbors(friendsVertex); mutualFriend != nullptr; mutualFriend = mutualFriend->next) { // finds all the friends of friends
             int m = *mutualFriend->data;                                                                        // gets vertex number
             if (m != vertex && !graph_.hasEdge(m, vertex)) {                                                // skips the connection if it is the original person/vertex
                 mutuals[m]++;                                                                                   // and skips if that mutual is already friends with original person/vertex
@@ -300,7 +299,7 @@ void Network::suggestFriends(const std::string& name) const {
     if ( found == false ) {
         std::cout<< " (none)" << std::endl;
     }
-    delete [] mutuals;                                     // deletes arrau when finished
+    delete [] mutuals;                                     // deletes array when finished
 }
 
 // ===================== GROUPS =====================
@@ -353,14 +352,14 @@ void Network::friendGroups() const {
             }
         }
 
-        std::cout << "Group: " << k << " (" << size << "): ";
+        std::cout << "Group " << k << " (" << size << "): ";
         bool first = true;
         for (int m = 0; m < total; m++) {
             if (group[m] == k) {
                 if (!first) {
                     std::cout<<", ";
                 }
-                std::cout<< people_[group[m]]->getName();
+                std::cout<< people_[m]->getName();
                 first = false;
             }
         }
