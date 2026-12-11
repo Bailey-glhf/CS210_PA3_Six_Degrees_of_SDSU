@@ -291,13 +291,13 @@ void Network::suggestFriends(const std::string& name) const {
 
     for (int j = 0; j < count; j++) {
         if (mutuals[j] > 0) {
-            std::cout << " " << people_[j]->getName() << " (" << mutuals[j] << " mutual)" <<std::endl;
+            std::cout << "  " << people_[j]->getName() << " (" << mutuals[j] << " mutual)" <<std::endl;
             found = true;
         }
     }
 
     if ( found == false ) {
-        std::cout<< " (none)" << std::endl;
+        std::cout<< "  (none)" << std::endl;
     }
     delete [] mutuals;                                     // deletes array when finished
 }
