@@ -1,1 +1,34 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Leon Loves backflips and one liners
+PERSON Chris Big swole and stoic except when he's punching rocks
+PERSON Ada Unnecessarily elusive and nonchalant
+PERSON Wesker Thinks wearing sunglasses indoors is cool
+PERSON Carlos Thirty and flirty
+PERSON Claire Chris's little sister
+PERSON Ethan Can't keep track of his wife
+PERSON Alcina Has serious mommy issues
+PERSON Cassandra Always gets left on read
+PERSON Ashley Always two steps behind
+PERSON Grace FBI analyst, has terrible working conditions
+PERSON Nemesis Gets tunnel vision easily and has a hot temper
+PERSON MisterX Hates when people touch his hat
+PERSON Bryan Glorified Postmates driver
+PERSON Marvin A good last man standing
+PERSON Licker Has impeccable hearing
+
+
+FRIENDS Licker MisterX
+FRIENDS MisterX Nemesis
+FRIENDS Nemesis Licker
+FRIENDS Leon Bryan
+FRIENDS Leon Ada
+FRIENDS Leon Claire
+FRIENDS Leon Marvin
+FRIENDS Leon Ashley
+FRIENDS Claire Chris
+FRIENDS Ada Wesker
+FRIENDS Chris Wesker
+FRIENDS Chris Carlos
+FRIENDS Carlos Grace
+FRIENDS Grace Ethan
+FRIENDS Ethan Chris
+FRIENDS Cassandra Alcina
